@@ -70,15 +70,16 @@ void draw() {
   float avgKcal = estimateCalories(int(totalSteps / n)); // calc average
   text("Average: about " + int(avgKcal) + " estimated kcal per day", left, height - 15); // display avg
 
-  if (hovered >= 0) {
+  if (hovered > 0) {
     drawInfoBox(hovered); // draw box after hovering
   }
 }
 
 void drawInfoBox(int i) {
-  String date = table.getRow(i).getString("date"); // find date
-  int steps = table.getRow(i).getInt("steps"); // find steps
-  int kcal = int(estimateCalories(steps)); // calc calories using method
+  Day day = new Day(table.getRow(i).getString("date"), table.getRow(i).getInt("steps")); // make Day object from row i
+  String date = day.date; // find date
+  int steps = day.steps; // find steps
+  int kcal = int(day.calories()); // calc calories using Day method
 
   float boxW = 200;
   float boxH = 75;
@@ -96,4 +97,18 @@ void drawInfoBox(int i) {
   text("Date: " + date, boxX + 10, boxY + 20);
   text("Steps: " + steps, boxX + 10, boxY + 42);
   text("Est. calories: " + kcal + " kcal", boxX + 10, boxY + 65);
+}
+
+class Day {
+  String date; // date of the day - field
+  int steps; // steps for the day - field
+
+  Day(String date, int steps) { // constructor, sets up a new Day
+    this.date = date;
+    this.steps = steps;
+  }
+
+  float calories() { // calc calories for this day
+    return steps * kcalPerStep;
+  }
 }
